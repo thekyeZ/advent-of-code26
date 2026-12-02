@@ -1,13 +1,8 @@
-// import "./style.css";
 
-import { readFileSync } from "node:fs";
-const raw = readFileSync(new URL("./input02.txt", import.meta.url), "utf-8").trim();
-// Podział na linie (bezpieczny dla CRLF na Windowsie)
-const lines = raw.split(/\r?\n/);
-// console.log(lines)
 
-import run01 from "./day01.ts";
-import run02 from "./day02.ts";
+import day01 from "./day1/day01.ts";
+import day02 from "./day2/day02.ts";
+import day03 from "./day3/day03.ts";
 
 
 
@@ -150,12 +145,12 @@ const numbers = [
   181, 205, 537, 958, 683, 762,
 ];
 
-// const day01 = run01(numbers, true);
+// const day01 = day01(numbers, true);
 // console.log(day01);
-
-// const day02 = run02(
+// const day02 = day01(
 //   'gogvbvbrgbbrrovogvgovgoboobbooogrvogoovbgvvrbbgbgoovrbbvgobgrgbgrvorbovvbbbbbvobgrovoggbvogbgvggggorovbggbogovrrrogvbroovgvoobbgbgoobbggvbgoooggooboobgoorrrovobgbrvogvoggrbogrbovboooborvggvovrbobvooobvbgorobrbgvgobbogbbvvbooobooggobggobovoogvogobobbggbbbbobbbvboovrobrrvgovgrggobvvobrbvvvorbobvoboovrgrobvvoobvbrrbobvooobobovobrovobvvrbbbgvbbrvrovbobgrgvovoobrovrboogggvbboobbvgbbobrvvvorgooogbbggbbrggovgbrrvvrboggbbrbrrvovrbggogvvvvooogobovvggvrboggrgbrbogrvggbbbbbrroogobbgbovrbovovbboggboborbvrvrbgoobbbbobrbvvvgvrbvrvrgbvoobvvvvvbgvbbvbobvgbgvoroborrborrbrbgvobgobrborogbovrorgvgobogvrbvgvbbvgbvorogvobbggbrogooboobrgrbovvbbovgbbrrbgogoorrgbvovvogovogvbggggbbbvogobbgoorbvgvbvrvbbrgggbbrgvoovvgobbbvbogbvbovrgooboogvvbrbovoggrbooogrorgogbrgorrrorvovoovovoogrbgbgvbbbvrvgvobbbvrbgobboovrgvbooooovgboorogbbbbrrvgvgovbogroggbooorvvooovbboobrbbvoobrgbobovvvobooboogbrvvbbbrogrbobrggvborbbogboovoovbovrrobgovgbbbbrbvgrroobovbbrrboorvogobvoovrbbobbgbovbogbgovbrobrgooogrgrbrvvvgobbggorggvrobvgbbvvooogoovrbbvoogvooorv'
 // );
 
-const day02 = run02();
-console.log('res', day02);
+
+// console.log('day02', day02());
+console.log('day02', day03());
