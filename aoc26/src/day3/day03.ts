@@ -6,7 +6,7 @@ const lines = raw.split(/\r?\n/);
 
 // console.log(lines)
 
-
+// https://adventofcode.com/2026/day/3
 function day03(input: string[] = []) {
   if(!input.length) input = lines;
   let squareCnt = 0;
