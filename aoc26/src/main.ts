@@ -153,4 +153,4 @@ const numbers = [
 
 
 // console.log('day02', day02());
-console.log('day02', day03());
+console.log('day03', day03());
