@@ -3,6 +3,7 @@
 import day01 from "./day1/day01.ts";
 import day02 from "./day2/day02.ts";
 import day03 from "./day3/day03.ts";
+import day04 from "./day4/day04.ts";
 
 
 
@@ -153,4 +154,5 @@ const numbers = [
 
 
 // console.log('day02', day02());
-console.log('day03', day03());
+// console.log('day03', day03());
+console.log('day04', day04());

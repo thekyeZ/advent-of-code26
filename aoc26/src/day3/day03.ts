@@ -17,69 +17,52 @@ function day03(input: string[] = []) {
     let firstX: number | null = null
     let firstY: number | null = null
     let w: number | null = null
-    let corners: boolean[] = [];
-    let squareFound = false;
+
 
     row.forEach((el, elidx) => {
-      // if (squareFound) return;
-      // if (el == '#' && firstX == null) {
-      //   // first corner
-      //   firstX = elidx;
-      //   firstY = ridx;
-      //   corners[0] = true;
-      // } else if (el == '#' && firstX !== null) {
-      //   // width
-      //   w = elidx - firstX
-      // }
-      //
-
       // (Y,X)
+      let startY = null;
+      let startX = null;
+
       let cornersCords: any[] = [];
-
-
+      const maxW = row.length - 1;
+      if (el !== '#') return;
       if (el == '#') {
-        firstX = elidx;
-        firstY = ridx;
-        cornersCords[0] = [ridx, elidx];
+        startX = elidx;
+        startY = ridx;
 
-        for (let i = elidx; i < row.length; i++) {
-          if (row[i] === '#') {
-            w = i - firstX;
-            cornersCords[1] = [ridx, i];
+        for (let w = elidx; w < row.length; w++) {
+          const arr = [[startY, startX]]
+          if (w !== 0 && elidx + 1 < maxW) {
+            arr.push([startY, startX + w], [startY + w, startX], [startY + w, startX + w])
+          }
+          if (arr.length > 1) {
+
+            cornersCords.push(arr)
           }
         }
 
 
+        console.log(cornersCords);
+
+        cornersCords.forEach(coords => {
+          if (checkSquare(input, coords)) {
+            squareCnt++;
+          }
+        })
+
+        cornersCords = [];
       }
 
-
-      let allCorners = false;
-
       // check other corners
-      if (firstX !== null && w !== null && firstY !== null && cornersCords[0] && cornersCords[1]) {
-        cornersCords[2] = [cornersCords[0][0] + w, cornersCords[0][1]];
-        cornersCords[3] = [cornersCords[1][0] + w, cornersCords[1][0]];
+      if (firstX !== null && w !== null && w !== 0 && firstY !== null && cornersCords[0] && cornersCords[1]) {
+
+        // checkSquare(cornersCords)
 
 
         // allCorners = checkAllCorners(input, firstX, firstY, w);
-
-        const allCorners = cornersCords.every(coords => {
-          return checkCornerOnCoords(input, coords[0], coords[1])
-        })
-
-
       }
 
-      //
-      // if (allCorners) {
-      //   squareCnt++;
-      //   squareFound = true;
-      // } else if (corners.length == 4) {
-      //   // squareFound = true; // not sure
-      //   firstX = null;
-      //   w = null;
-      //   corners = [];
-      // }
     })
   })
 
@@ -114,13 +97,24 @@ function checkAllCorners(input: string[], startX: number, startY: number, width:
 }
 
 function checkCornerOnCoords(input: string[], y: number, x: number): boolean {
+  const rowRaw = input[y];
 
-  if (input[y] && input[y][x]) {
-    return input[y][x] === '#'
+  if (rowRaw) {
+    const row = rowRaw.split('');
+    return row[x] === '#';
   }
 
   return false;
 }
 
+
+function checkSquare(input: string[], coords: [number, number][]) {
+  // console.log(coords)
+  const res = coords.every(pair => {
+    return checkCornerOnCoords(input, pair[0], pair[1]);
+  })
+
+  return res
+}
 
 export default day03;
